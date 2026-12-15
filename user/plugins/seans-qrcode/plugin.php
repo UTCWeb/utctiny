@@ -55,7 +55,7 @@ function sean_qr_is_administrator() {
 yourls_add_action( 'admin_page_before_table', 'sean_qr_logo_toggle' );
 function sean_qr_logo_toggle() {
 	if( sean_qr_is_administrator() ) {
-		echo '<p><label><input type="checkbox" id="sean_qr_logo" checked> Include logo in QR codes</label></p>';
+		echo '<div class="alert alert-info sean-qr-logo-alert"><label><input type="checkbox" id="sean_qr_logo" checked> Include logo in QR codes</label></div>';
 	}
 }
 
@@ -159,6 +159,16 @@ function sean_add_qrcode_css_head( $context ) {
 		if( $k == 'index' ):
 ?>
 			<style type="text/css">
+				/* Bootstrap info alert colors for the admin, which uses its own stylesheet. */
+				.sean-qr-logo-alert {
+					padding: var(--bs-alert-padding-y, 1rem) var(--bs-alert-padding-x, 1rem);
+					margin-bottom: var(--bs-alert-margin-bottom, 1rem);
+					color: var(--bs-info-text-emphasis, #055160);
+					background-color: var(--bs-info-bg-subtle, #cff4fc);
+					border: var(--bs-border-width, 1px) solid var(--bs-info-border-subtle, #9eeaf9);
+					border-radius: var(--bs-border-radius, .375rem);
+				}
+
 				td.actions .button_qrcode {
 					margin-right: 0;
 					background: #112e51 url(data:image/png;base64,R0lGODlhEAAQAIAAAAAAAP///yH5BAAAAAAALAAAAAAQABAAAAIvjI9pwIztAjjTzYWr1FrS923NAymYSV3borJW26KdaHnr6UUxd4fqL0qNbD2UqQAAOw==) 2px center no-repeat;
