@@ -16,7 +16,7 @@
         "source": "https://github.com/UTCWeb/utctiny"
     },
     "require": {
-        "php": "^8.1",
+        "php": "^8.4",
         "ext-dom": "*",
         "ext-filter": "*",
         "ext-hash": "*",
@@ -27,7 +27,8 @@
         "rmccue/requests" : "^2.0",
         "pomo/pomo" : "^1.4",
         "geoip2/geoip2" : "^2.10",
-        "aura/sql": "^5.0 | ^6.0",
+        "aura/sql": "^6.0.1",
+        "ozh/http_build_url": "^1.0",
         "symfony/polyfill-mbstring": "^1.15",
         "symfony/polyfill-intl-idn": "^1.17",
         "spatie/array-to-xml": "^3.4",
@@ -51,7 +52,7 @@
     "config": {
         "vendor-dir": "includes/vendor",
         "platform": {
-            "php": "8.1.0"
+            "php": "8.4.0"
         }
     },
     "autoload": {
@@ -72,7 +73,7 @@
     },
     "scripts": {
         "install-plugin-deps": [
-            "bash -c \"find user/plugins -name \\\"composer.json\\\" -type f -exec dirname {} \\; | xargs -I{} bash -c 'echo \\\"Installing dependencies for {}\\\" && cd {} && composer install && cd - > /dev/null'\""
+            "bash -c \"find user/plugins -type d -name vendor -prune -o -name \\\"composer.json\\\" -type f -exec dirname {} \\; | xargs -I{} bash -c 'echo \\\"Installing dependencies for {}\\\" && cd {} && composer install && cd - > /dev/null'\""
         ],
         "post-install-cmd": [
             "@install-plugin-deps"

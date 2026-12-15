@@ -4,25 +4,25 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "71d6a94c4a36561d7ff6559198daa451",
+    "content-hash": "0a700891ea9ca9c143029ba89c555c5d",
     "packages": [
         {
             "name": "aura/sql",
-            "version": "5.0.3",
+            "version": "6.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/auraphp/Aura.Sql.git",
-                "reference": "fd7a6dd1c9d2a1da5754c50f287f8be8a27db0e7"
+                "reference": "9904018e5bd16333ee9139513d05ebee074bb319"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/auraphp/Aura.Sql/zipball/fd7a6dd1c9d2a1da5754c50f287f8be8a27db0e7",
-                "reference": "fd7a6dd1c9d2a1da5754c50f287f8be8a27db0e7",
+                "url": "https://api.github.com/repos/auraphp/Aura.Sql/zipball/9904018e5bd16333ee9139513d05ebee074bb319",
+                "reference": "9904018e5bd16333ee9139513d05ebee074bb319",
                 "shasum": ""
             },
             "require": {
                 "ext-pdo": "*",
-                "php": ">=8.1",
+                "php": "^8.4",
                 "psr/log": "^1.0 || ^2.0 || ^3.0"
             },
             "require-dev": {
@@ -60,10 +60,10 @@
             ],
             "support": {
                 "issues": "https://github.com/auraphp/Aura.Sql/issues",
-                "source": "https://github.com/auraphp/Aura.Sql/tree/5.0.3"
+                "source": "https://github.com/auraphp/Aura.Sql/tree/6.1.1"
             },
-            "time": "2025-01-22T06:39:17+00:00",
-            "published-time": "2025-01-22T06:39:33+00:00"
+            "time": "2026-11-28T06:36:26+00:00",
+            "published-time": "2026-11-28T06:37:09+00:00"
         },
         {
             "name": "chillerlan/php-qrcode",
@@ -574,6 +574,63 @@
             },
             "time": "2025-11-07T17:20:10+00:00",
             "published-time": "2025-11-07T17:21:55+00:00"
+        },
+        {
+            "name": "ozh/http_build_url",
+            "version": "1.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ozh/http_build_url.git",
+                "reference": "79dfe6ef4dda11447e4c09d3a19a8c7f5352e19e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ozh/http_build_url/zipball/79dfe6ef4dda11447e4c09d3a19a8c7f5352e19e",
+                "reference": "79dfe6ef4dda11447e4c09d3a19a8c7f5352e19e",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "src/http_build_url.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ozh",
+                    "homepage": "https://github.com/ozh"
+                },
+                {
+                    "name": "Jake A. Smith",
+                    "email": "theman@jakeasmith.com",
+                    "homepage": "https://jakeasmith.com",
+                    "role": "Original author"
+                }
+            ],
+            "description": "Provides http_build_url() for environments without the pecl_http extension. Maintained fork of jakeasmith/http_build_url.",
+            "keywords": [
+                "http_build_url",
+                "parse_url",
+                "pecl_http",
+                "uri",
+                "url"
+            ],
+            "support": {
+                "issues": "https://github.com/ozh/http_build_url/issues",
+                "source": "https://github.com/ozh/http_build_url"
+            },
+            "time": "2026-09-23T17:28:39+00:00",
+            "published-time": "2026-09-23T17:36:15+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -1539,7 +1596,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.1",
+        "php": "^8.4",
         "ext-dom": "*",
         "ext-filter": "*",
         "ext-hash": "*",
@@ -1551,7 +1608,7 @@
         "ext-ctype": "*"
     },
     "platform-overrides": {
-        "php": "8.1.0"
+        "php": "8.4.0"
     },
     "plugin-api-version": "2.11.0"
 }

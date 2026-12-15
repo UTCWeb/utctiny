@@ -144,8 +144,7 @@ class YDB extends ExtendedPdo {
      */
     public function connect_to_DB() {
         try {
-            list($dsn, $_user, $_pwd, $_opt, $_queries) = $this->args;
-            $this->connect($dsn);
+            $this->lazyConnect();
         } catch ( \Exception $e ) {
             $this->dead_or_error($e);
         }
