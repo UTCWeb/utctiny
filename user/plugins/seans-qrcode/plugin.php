@@ -41,6 +41,24 @@ class LogoOptions extends QROptions{
 	protected ?int $logoSpaceHeight = null;
 }
 
+// Require an explicitly assigned administrator role, avoiding AMP's fail-open default.
+function sean_qr_is_administrator() {
+	if( !function_exists('amp_user_has_role') || !defined('YOURLS_USER') ) {
+		return false;
+	}
+
+	amp_env_check();
+	return amp_user_is_assigned(strtolower(YOURLS_USER))
+		&& amp_user_has_role(YOURLS_USER, ampRoles::Administrator);
+}
+
+yourls_add_action( 'admin_page_before_table', 'sean_qr_logo_toggle' );
+function sean_qr_logo_toggle() {
+	if( sean_qr_is_administrator() ) {
+		echo '<p><label><input type="checkbox" id="sean_qr_logo" checked> Include logo in QR codes</label></p>';
+	}
+}
+
 // Kick in if the loader does not recognize a valid pattern
 yourls_add_action( 'redirect_keyword_not_found', 'sean_yourls_qrcode' );
 function sean_yourls_qrcode( $request ) {
@@ -67,6 +85,19 @@ function sean_yourls_qrcode( $request ) {
 				$url = strtoupper( $url );
 			}
 
+			$logo = __DIR__.'/logo.png';
+			if( isset($_GET['logo']) && $_GET['logo'] === '0' ) {
+				// Use the normal authentication flow, including the site's SAML plugin.
+				if( (!defined('YOURLS_USER') && yourls_is_valid_user() !== true)
+					|| !sean_qr_is_administrator() ) {
+					http_response_code(403);
+					exit('Only administrators can generate QR codes without the logo.');
+				}
+				$logo = null;
+				// This response depends on the authenticated user's role.
+				header('Cache-Control: private, no-store');
+			}
+
 			$options = new LogoOptions;
 
 			$options->version          = 7;
@@ -82,8 +113,7 @@ function sean_yourls_qrcode( $request ) {
 
 			$qrOutputInterface = new QRImageWithLogo($options, (new QRCode($options))->getMatrix($url));
 
-			// dump the output, with an additional logo
-			echo $qrOutputInterface->dump(null, __DIR__.'/logo.png');
+			echo $qrOutputInterface->dump(null, $logo);
 
 			exit;
 		}
@@ -144,6 +174,15 @@ function sean_add_qrcode_css_head( $context ) {
 
 			jQuery(document).ready(function($) {
 				sean_add_qr_popup($('.button_qrcode'));
+				$('#sean_qr_logo').on('change', function() {
+					$('.button_qrcode').each(function() {
+						$(this).attr('href', sean_qr_url($(this).attr('href')));
+					});
+					var image = $('#sean_qr_img');
+					if (image.attr('src')) {
+						image.attr('src', sean_qr_url(image.attr('src')));
+					}
+				});
 				$('#main_table tbody').on("update", function() {
 					if ($('#add-button').hasClass('loading')) {
 						sean_add_qr_popup($('#main_table tbody tr:first td .button_qrcode'));
@@ -156,7 +195,7 @@ function sean_add_qrcode_css_head( $context ) {
 			function sean_add_qr_popup(el) {
 				// need to do 'off' first because adding a URL triggers this twice and we don't want two identical actions added to click
 				el.off('click').on('click', function() {
-					var NWin = window.open($(this).attr('href'), '', 'scrollbars=0,location=0,height=800,width=800');
+						var NWin = window.open(sean_qr_url($(this).attr('href')), '', 'scrollbars=0,location=0,height=800,width=800');
 					if (window.focus) {
 						NWin.focus();
 					}
@@ -164,11 +203,17 @@ function sean_add_qrcode_css_head( $context ) {
 				});
 			}
 
+			function sean_qr_url(url) {
+				var base = url.split('?')[0];
+				return $('#sean_qr_logo').length && !$('#sean_qr_logo').prop('checked')
+					? base + '?logo=0' : base;
+			}
+
 			function sean_toggle_qr(id) {
 				<?php if( SEAN_QR_ADD_TO_SHAREBOX ): ?>
 					var shorturl = $('#keyword-'+id+' a:first').attr('href');
 					if (shorturl != undefined) {
-						$('#sean_qr_img').attr( 'src', shorturl.replace(/^http(s)?:\/\//, "//") + '.qr' );
+						$('#sean_qr_img').attr( 'src', sean_qr_url(shorturl.replace(/^http(s)?:\/\//, "//") + '.qr') );
 					}
 				<?php endif; ?>
 			}
