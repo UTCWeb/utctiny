@@ -159,14 +159,28 @@ function sean_add_qrcode_css_head( $context ) {
 		if( $k == 'index' ):
 ?>
 			<style type="text/css">
-				/* Bootstrap info alert colors for the admin, which uses its own stylesheet. */
+				/* Match the padding and hover colors of the admin table in each theme. */
 				.sean-qr-logo-alert {
-					padding: var(--bs-alert-padding-y, 1rem) var(--bs-alert-padding-x, 1rem);
-					margin-bottom: var(--bs-alert-margin-bottom, 1rem);
-					color: var(--bs-info-text-emphasis, #055160);
-					background-color: var(--bs-info-bg-subtle, #cff4fc);
-					border: var(--bs-border-width, 1px) solid var(--bs-info-border-subtle, #9eeaf9);
+					padding: 4px;
+					margin-bottom: 0;
+					color: #3d3d3d;
+					background-color: #f1fff6;
+					border: 1px solid transparent;
 					border-radius: var(--bs-border-radius, .375rem);
+				}
+
+				:root:has(meta[name="sleeky_theme"]) .sean-qr-logo-alert {
+					padding: 5px;
+				}
+
+				:root:has(meta[name="sleeky_theme"][content="light"]) .sean-qr-logo-alert {
+					color: #313131;
+					background-color: #dde6ee;
+				}
+
+				:root:has(meta[name="sleeky_theme"][content="dark"]) .sean-qr-logo-alert {
+					color: #dcdcdc;
+					background-color: #464646;
 				}
 
 				td.actions .button_qrcode {
