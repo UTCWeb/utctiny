@@ -37,15 +37,14 @@ if (getenv('PLATFORM_RELATIONSHIPS')) {
             'cpg381',/* SC */
             'xpn146',/* WG */
             'rsn327',/* PD */
+            'jzc491',/* KA */
         ),
         'editor' => array(
             'ckg289',/* SS */
-            'hmb868',/* AC */
         ),
         'contributor' => array(
             'xjg733',/* TC */
             'pqb796',/* BR */
-            'qtx683',/* NW */
             'vld282',/* CC */
         ),
     );
