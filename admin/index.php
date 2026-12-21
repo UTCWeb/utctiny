@@ -29,23 +29,26 @@ $perpage = $view_params->get_per_page(15);
 $search         = $view_params->get_search();
 $search_in      = $view_params->get_search_in();
 $search_in_text = $view_params->get_param_long_name($search_in);
-if( $search && $search_in && $search_in_text ) {
+if( $search !== '' && $search_in && $search_in_text ) {
     $search_sentence = yourls_s( 'Searching for <strong>%1$s</strong> in <strong>%2$s</strong>.', yourls_esc_html( $search ), yourls_esc_html( $search_in_text ) );
     $search_text     = $search;
     $search          = str_replace( '*', '%', '*' . $search . '*' );
-    if( $search_in == 'all' ) {
-        $where['sql'] .= " AND `keyword` LIKE (:search)
-                        OR `url` LIKE (:search)
-                        OR `title` COLLATE utf8mb4_unicode_ci LIKE (:search) COLLATE utf8mb4_unicode_ci
-                        OR `ip` LIKE (:search) ";
-    } else {
-        $collate = '';
-        if( $search_in == 'title' ) {
-            $collate = ' COLLATE utf8mb4_unicode_ci';
+    $search_fields = $search_in === 'all' ? array_diff( array_keys( $view_params->get_search_options() ), ['all'] ) : [$search_in];
+    $matches = [];
+    foreach( $search_fields as $field ) {
+        if( $field === 'user' ) {
+            $username_pattern = strtr( htmlspecialchars_decode( $search_text, ENT_QUOTES ), ['!' => '!!', '%' => '!%', '_' => '!_', '*' => '%'] );
+            $matches[] = "`user` COLLATE utf8mb4_unicode_ci LIKE :username_search ESCAPE '!'";
+            $where['binds']['username_search'] = '%' . $username_pattern . '%';
+        } else {
+            $collate = $field === 'title' ? ' COLLATE utf8mb4_unicode_ci' : '';
+            $matches[] = "`$field`$collate LIKE (:search)$collate";
+            $where['binds']['search'] = $search;
         }
-        $where['sql'] .= " AND `$search_in` $collate LIKE (:search) $collate";
     }
-    $where['binds']['search'] = $search;
+    if( $matches ) {
+        $where['sql'] .= ' AND (' . implode( ' OR ', $matches ) . ')';
+    }
 }
 
 // Time span
@@ -83,6 +86,7 @@ switch( $date_filter ) {
 $sort_by      = $view_params->get_sort_by();
 $sort_order   = $view_params->get_sort_order();
 $sort_by_text = $view_params->get_param_long_name($sort_by);
+$order_by     = $sort_by === 'user' ? "`user` COLLATE utf8mb4_unicode_ci $sort_order, `keyword` ASC" : "`$sort_by` $sort_order";
 
 // Click filtering
 $click_limit = $view_params->get_click_limit();
@@ -294,14 +298,14 @@ if ( !$is_bookmark ) {
         'date_first'   => $date_first,
         'date_second'  => $date_second,
     );
-    yourls_html_tfooter( $params );
+    yourls_html_tfooter( $params, $view_params );
 }
 
 yourls_table_tbody_start();
 
 // Main Query
 $where = yourls_apply_filter( 'admin_list_where', $where );
-$url_results = yourls_get_db('read-admin_index')->fetchObjects( "SELECT * FROM `$table_url` WHERE 1=1 {$where['sql']} ORDER BY `$sort_by` $sort_order LIMIT $offset, $perpage;", $where['binds'] );
+$url_results = yourls_get_db('read-admin_index')->fetchObjects( "SELECT * FROM `$table_url` WHERE 1=1 {$where['sql']} ORDER BY $order_by LIMIT $offset, $perpage;", $where['binds'] );
 $found_rows = false;
 if( $url_results ) {
     $found_rows = true;
