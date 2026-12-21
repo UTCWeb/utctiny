@@ -4,7 +4,7 @@
 # The name of this app. Must be unique within a project.
 name: app
 # The type of the application to build.
-type: 'php:8.3'
+type: 'php:8.5'
 # Set the timezone for the application.
 timezone: 'America/New_York'
 

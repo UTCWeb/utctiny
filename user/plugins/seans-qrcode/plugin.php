@@ -55,7 +55,7 @@ function sean_qr_is_administrator() {
 yourls_add_action( 'admin_page_before_table', 'sean_qr_logo_toggle' );
 function sean_qr_logo_toggle() {
 	if( sean_qr_is_administrator() ) {
-		echo '<p><label><input type="checkbox" id="sean_qr_logo" checked> Include logo in QR codes</label></p>';
+		echo '<div class="alert alert-info sean-qr-logo-alert"><label><input type="checkbox" id="sean_qr_logo" checked> Include logo in QR codes</label></div>';
 	}
 }
 
@@ -159,6 +159,30 @@ function sean_add_qrcode_css_head( $context ) {
 		if( $k == 'index' ):
 ?>
 			<style type="text/css">
+				/* Match the padding and hover colors of the admin table in each theme. */
+				.sean-qr-logo-alert {
+					padding: 4px;
+					margin-bottom: 0;
+					color: #3d3d3d;
+					background-color: #f1fff6;
+					border: 1px solid transparent;
+					border-radius: var(--bs-border-radius, .375rem);
+				}
+
+				:root:has(meta[name="sleeky_theme"]) .sean-qr-logo-alert {
+					padding: 5px;
+				}
+
+				:root:has(meta[name="sleeky_theme"][content="light"]) .sean-qr-logo-alert {
+					color: #313131;
+					background-color: #dde6ee;
+				}
+
+				:root:has(meta[name="sleeky_theme"][content="dark"]) .sean-qr-logo-alert {
+					color: #dcdcdc;
+					background-color: #464646;
+				}
+
 				td.actions .button_qrcode {
 					margin-right: 0;
 					background: #112e51 url(data:image/png;base64,R0lGODlhEAAQAIAAAAAAAP///yH5BAAAAAAALAAAAAAQABAAAAIvjI9pwIztAjjTzYWr1FrS923NAymYSV3borJW26KdaHnr6UUxd4fqL0qNbD2UqQAAOw==) 2px center no-repeat;
