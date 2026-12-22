@@ -61,8 +61,8 @@ class AdminParams
             'keyword'   => yourls__('Short URL'),
             'url'       => yourls__('URL'),
             'title'     => yourls__('Title'),
-            'timestamp' => yourls__('Date'),
             'ip'        => yourls__('IP Address'),
+            'timestamp' => yourls__('Date'),
             'clicks'    => yourls__('Clicks'),
         ]);
         $this->possible_date_sorting  = (array)yourls_apply_filter('admin_params_possible_date_sort',
@@ -132,18 +132,8 @@ class AdminParams
         return yourls_apply_filter('admin_view_get_search_text', htmlspecialchars(trim($search)));
     }
 
-    public function get_search_options(): array
-    {
-        return array_intersect_key($this->params_translations, array_flip($this->possible_search_params));
-    }
-
-    public function get_sort_options(): array
-    {
-        return array_intersect_key($this->params_translations, array_flip($this->possible_sort_params));
-    }
-
     /**
-     * Get the 'Search In' parameter
+     * Get the 'Search In' parameter (one of 'all', 'keyword', 'url', 'title', 'ip')
      *
      * @since 1.8.2
      *

@@ -340,21 +340,6 @@ function amp_user_has_role( $username, $rolename ) {
 
 /********************* KEYWORD OWNERSHIP ************************/
 
-yourls_add_filter( 'admin_params_possible_search', 'amp_admin_username_field' );
-yourls_add_filter( 'admin_params_possible_sort', 'amp_admin_username_field' );
-function amp_admin_username_field( $fields ) {
-    if ( amp_have_capability( ampCap::ViewAll ) ) {
-        $fields[] = 'user';
-    }
-    return $fields;
-}
-
-yourls_add_filter( 'admin_params_possible_translations', 'amp_admin_username_label' );
-function amp_admin_username_label( $labels ) {
-    $labels['user'] = yourls__( 'Username' );
-    return $labels;
-}
-
 // Filter out restricted access to keyword data in...
 // Admin list
 yourls_add_filter( 'admin_list_where', 'amp_admin_list_where' );

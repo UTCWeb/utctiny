@@ -19,12 +19,8 @@ $(document).ready(function(){
 			textExtraction: {
 				1: function(node, table, cellIndex){return $(node).find("small a").text();} // Sort column "URL" by URL, not by whole cell content
 			},
-			// Username is sorted by the server before pagination.
-			sortList: $('#sort_by').val() === 'user' ? [] : [[ sort_by, sort_order ]],
-			headers: {
-				'#main_table_head_actions': {sorter: false},
-				'#main_table_head_username': {sorter: false}
-			},
+			sortList:[[ sort_by, sort_order ]], 
+			headers: { 5: {sorter: false} }, // no sorter on column "Actions"
 			widgets: ['zebra'], // prettify, see tr.normal-row and tr.alt-row in tablesorter.css
 			widgetOptions : { zebra : [ "normal-row", "alt-row" ] }
 		});
