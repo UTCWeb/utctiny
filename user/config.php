@@ -160,6 +160,7 @@ $yourls_reserved_URL = [
 /**
  * QR Code Settings
  */
-define("SEAN_QR_SCALE", 12);
+define("SEAN_QR_SCALE", 15);
 define("SEAN_LOGO_SPACE", 9);
 define("SEAN_QR_MARGIN", 2);
+define("SEAN_QR_BUTTON_ALWAYS_VISIBLE", false);

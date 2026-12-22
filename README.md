@@ -2,6 +2,8 @@
 
 URL Shortener with [YOURLS](https://yourls.org).
 
+Composer installs Sean’s QR Code plugin from its GitHub release. The install and update hooks apply the UTC Power C from `user/plugins/utc-qr-logo-toggle/logo.png`. Run `composer install` to fetch the plugin and apply the logo.
+
 ### Contributing
 
 - Fork it (https://github.com/UTCWeb/utctiny/fork)

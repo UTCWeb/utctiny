@@ -1,0 +1,8 @@
+.utc-qr-logo-alert {
+    padding: calc(var(--bs-alert-padding-y, 1rem) / 2) calc(var(--bs-alert-padding-x, 1rem) / 2);
+    margin-bottom: var(--bs-alert-margin-bottom, 1rem);
+    color: #112e51;
+    background-color: #dde6ee;
+    border: var(--bs-border-width, 1px) solid #4393bb;
+    border-radius: var(--bs-border-radius, .375rem);
+}
