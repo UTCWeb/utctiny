@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "22be62c80237bb73e1d0d3a5c445bf7a",
+    "content-hash": "97b1a764eb7a8e0c9e40b3460ac51980",
     "packages": [
         {
             "name": "aura/sql",
@@ -64,154 +64,6 @@
             },
             "time": "2026-11-28T06:36:26+00:00",
             "published-time": "2026-11-28T06:37:09+00:00"
-        },
-        {
-            "name": "chillerlan/php-qrcode",
-            "version": "4.4.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/chillerlan/php-qrcode.git",
-                "reference": "345ed8e4ffb56e6b3fcd9f42e3970b9026fa6ce4"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/chillerlan/php-qrcode/zipball/345ed8e4ffb56e6b3fcd9f42e3970b9026fa6ce4",
-                "reference": "345ed8e4ffb56e6b3fcd9f42e3970b9026fa6ce4",
-                "shasum": ""
-            },
-            "require": {
-                "chillerlan/php-settings-container": "^2.1.6 || ^3.2.1",
-                "ext-mbstring": "*",
-                "php": "^7.4 || ^8.0"
-            },
-            "require-dev": {
-                "phan/phan": "^5.4.5",
-                "phpmd/phpmd": "^2.15",
-                "phpunit/phpunit": "^9.6",
-                "setasign/fpdf": "^1.8.2",
-                "squizlabs/php_codesniffer": "^3.11"
-            },
-            "suggest": {
-                "chillerlan/php-authenticator": "Yet another Google authenticator! Also creates URIs for mobile apps.",
-                "setasign/fpdf": "Required to use the QR FPDF output.",
-                "simple-icons/simple-icons": "SVG icons that you can use to embed as logos in the QR Code"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "chillerlan\\QRCode\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Kazuhiko Arase",
-                    "homepage": "https://github.com/kazuhikoarase"
-                },
-                {
-                    "name": "Smiley",
-                    "email": "smiley@chillerlan.net",
-                    "homepage": "https://github.com/codemasher"
-                },
-                {
-                    "name": "Contributors",
-                    "homepage": "https://github.com/chillerlan/php-qrcode/graphs/contributors"
-                }
-            ],
-            "description": "A QR code generator with a user friendly API. PHP 7.4+",
-            "homepage": "https://github.com/chillerlan/php-qrcode",
-            "keywords": [
-                "phpqrcode",
-                "qr",
-                "qr code",
-                "qrcode",
-                "qrcode-generator"
-            ],
-            "support": {
-                "issues": "https://github.com/chillerlan/php-qrcode/issues",
-                "source": "https://github.com/chillerlan/php-qrcode/tree/4.4.2"
-            },
-            "funding": [
-                {
-                    "url": "https://ko-fi.com/codemasher",
-                    "type": "ko_fi"
-                }
-            ],
-            "time": "2024-11-15T15:36:24+00:00",
-            "published-time": "2024-11-17T19:44:24+00:00"
-        },
-        {
-            "name": "chillerlan/php-settings-container",
-            "version": "3.3.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/chillerlan/php-settings-container.git",
-                "reference": "a0a487cbf5344f721eb504bf0f59bada40c381b7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/chillerlan/php-settings-container/zipball/a0a487cbf5344f721eb504bf0f59bada40c381b7",
-                "reference": "a0a487cbf5344f721eb504bf0f59bada40c381b7",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*",
-                "php": "^8.1"
-            },
-            "require-dev": {
-                "phan/phan": "^5.5.2",
-                "phpmd/phpmd": "^2.15",
-                "phpstan/phpstan": "^2.1.31",
-                "phpstan/phpstan-deprecation-rules": "^2.0.3",
-                "phpunit/phpunit": "^10.5",
-                "slevomat/coding-standard": "^8.22",
-                "squizlabs/php_codesniffer": "^4.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "chillerlan\\Settings\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Smiley",
-                    "email": "smiley@chillerlan.net",
-                    "homepage": "https://github.com/codemasher"
-                }
-            ],
-            "description": "A container class for immutable settings objects. Not a DI container.",
-            "homepage": "https://github.com/chillerlan/php-settings-container",
-            "keywords": [
-                "Settings",
-                "configuration",
-                "container",
-                "helper",
-                "property hook"
-            ],
-            "support": {
-                "issues": "https://github.com/chillerlan/php-settings-container/issues",
-                "source": "https://github.com/chillerlan/php-settings-container"
-            },
-            "funding": [
-                {
-                    "url": "https://www.paypal.com/donate?hosted_button_id=WLYUNAT9ZTJZ4",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://ko-fi.com/codemasher",
-                    "type": "ko_fi"
-                }
-            ],
-            "time": "2026-03-20T21:10:52+00:00",
-            "published-time": "2026-03-20T21:26:09+00:00"
         },
         {
             "name": "composer/ca-bundle",
@@ -755,16 +607,16 @@
         },
         {
             "name": "phpseclib/phpseclib",
-            "version": "3.0.59",
+            "version": "3.0.60",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpseclib/phpseclib.git",
-                "reference": "527959f6f26591d532c07cf1c426585ef7279fa9"
+                "reference": "569e9eb99acf2dc7240bfbabdae237ea8e60d5b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/527959f6f26591d532c07cf1c426585ef7279fa9",
-                "reference": "527959f6f26591d532c07cf1c426585ef7279fa9",
+                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/569e9eb99acf2dc7240bfbabdae237ea8e60d5b5",
+                "reference": "569e9eb99acf2dc7240bfbabdae237ea8e60d5b5",
                 "shasum": ""
             },
             "require": {
@@ -773,6 +625,7 @@
                 "php": ">=5.6.1"
             },
             "require-dev": {
+                "brianium/paratest": "*",
                 "phpunit/phpunit": "*"
             },
             "suggest": {
@@ -845,7 +698,7 @@
             ],
             "support": {
                 "issues": "https://github.com/phpseclib/phpseclib/issues",
-                "source": "https://github.com/phpseclib/phpseclib/tree/3.0.59"
+                "source": "https://github.com/phpseclib/phpseclib/tree/3.0.60"
             },
             "funding": [
                 {
@@ -861,8 +714,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-20T07:39:42+00:00",
-            "published-time": "2026-11-20T07:45:20+00:00"
+            "time": "2026-12-21T05:12:34+00:00",
+            "published-time": "2026-12-21T05:20:24+00:00"
         },
         {
             "name": "platformsh/config-reader",
@@ -1076,16 +929,16 @@
         },
         {
             "name": "rmccue/requests",
-            "version": "v2.0.21",
+            "version": "v2.0.22",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WordPress/Requests.git",
-                "reference": "81c4078c227a2edf154862d1486bb59281da1e03"
+                "reference": "03e47067494efc7316ea29f24f814b8d8a181a91"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WordPress/Requests/zipball/81c4078c227a2edf154862d1486bb59281da1e03",
-                "reference": "81c4078c227a2edf154862d1486bb59281da1e03",
+                "url": "https://api.github.com/repos/WordPress/Requests/zipball/03e47067494efc7316ea29f24f814b8d8a181a91",
+                "reference": "03e47067494efc7316ea29f24f814b8d8a181a91",
                 "shasum": ""
             },
             "require": {
@@ -1156,8 +1009,8 @@
                 "issues": "https://github.com/WordPress/Requests/issues",
                 "source": "https://github.com/WordPress/Requests"
             },
-            "time": "2026-10-20T19:26:33+00:00",
-            "published-time": "2026-10-20T19:30:04+00:00"
+            "time": "2026-12-20T20:15:24+00:00",
+            "published-time": "2026-12-20T20:21:49+00:00"
         },
         {
             "name": "robrichards/xmlseclibs",
@@ -1206,17 +1059,33 @@
             "published-time": "2026-11-14T13:24:35+00:00"
         },
         {
+            "name": "seandrickson/yourls-qrcode-plugin",
+            "version": "1.6.0",
+            "dist": {
+                "type": "zip",
+                "url": "https://github.com/seandrickson/YOURLS-QRCode-Plugin/releases/download/v1.6/seans-qrcode-v1.6.zip",
+                "reference": "e61f7e45538235397a5b4b64ff7961cd27ea996d",
+                "shasum": "2dccb04285c36c32ecd56cecf3d46d57f44aca1f"
+            },
+            "require": {
+                "ext-gd": "*",
+                "ext-mbstring": "*",
+                "php": "^8.2"
+            },
+            "type": "library"
+        },
+        {
             "name": "spatie/array-to-xml",
-            "version": "3.4.6",
+            "version": "3.4.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/array-to-xml.git",
-                "reference": "5970c36d04169e8dc7bd438274bdbd2668222d8a"
+                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/5970c36d04169e8dc7bd438274bdbd2668222d8a",
-                "reference": "5970c36d04169e8dc7bd438274bdbd2668222d8a",
+                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
+                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
                 "shasum": ""
             },
             "require": {
@@ -1259,7 +1128,7 @@
                 "xml"
             ],
             "support": {
-                "source": "https://github.com/spatie/array-to-xml/tree/3.4.6"
+                "source": "https://github.com/spatie/array-to-xml/tree/3.4.10"
             },
             "funding": [
                 {
@@ -1271,8 +1140,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-15T14:28:35+00:00",
-            "published-time": "2026-12-15T14:28:55+00:00"
+            "time": "2026-12-17T09:39:01+00:00",
+            "published-time": "2026-12-17T09:43:20+00:00"
         },
         {
             "name": "symfony/polyfill-intl-idn",
@@ -1535,26 +1404,6 @@
             "published-time": "2026-12-05T15:40:28+00:00"
         },
         {
-            "name": "yourls/seans-qrcode",
-            "version": "dev-develop",
-            "dist": {
-                "type": "path",
-                "url": "user/plugins/seans-qrcode",
-                "reference": "3e788bc8c3c0079257114a51b0c9f3b4d44dd7cf"
-            },
-            "require": {
-                "chillerlan/php-qrcode": "^4.4.0",
-                "ext-gd": "*",
-                "ext-mbstring": "*",
-                "php": "^8.0"
-            },
-            "type": "yourls-plugin",
-            "description": "QR Code plugin for YOURLS",
-            "transport-options": {
-                "relative": true
-            }
-        },
-        {
             "name": "yourls/yourls-saml",
             "version": "dev-develop",
             "dist": {
@@ -1576,12 +1425,6 @@
     "packages-dev": [],
     "aliases": [
         {
-            "package": "yourls/seans-qrcode",
-            "version": "dev-develop",
-            "alias": "1.x-dev",
-            "alias_normalized": "1.9999999.9999999.9999999-dev"
-        },
-        {
             "package": "yourls/yourls-saml",
             "version": "dev-develop",
             "alias": "1.x-dev",
@@ -1590,7 +1433,6 @@
     ],
     "minimum-stability": "stable",
     "stability-flags": {
-        "yourls/seans-qrcode": 20,
         "yourls/yourls-saml": 20
     },
     "prefer-stable": false,
