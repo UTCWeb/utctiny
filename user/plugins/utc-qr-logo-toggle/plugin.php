@@ -9,6 +9,10 @@ Author: UTC
 namespace UTC\QRLogoToggle;
 
 use SeansQRCode\QRCodeRenderer;
+use chillerlan\QRCode\Common\EccLevel;
+use chillerlan\QRCode\Data\AlphaNum;
+use chillerlan\QRCode\Output\QRGdImagePNG;
+use chillerlan\QRCode\QRCode;
 
 if ( ! defined( 'YOURLS_ABSPATH' ) ) {
     exit;
@@ -86,15 +90,33 @@ function serve_plain_qr( array $args ): void {
         $url = strtoupper( $url );
     }
 
-    $renderer = new QRCodeRenderer(
-        (int) SEAN_QR_SCALE,
-        (int) SEAN_QR_MARGIN,
-        false,
-        (int) SEAN_QR_LOGO_SPACE,
-        __DIR__ . '/logo.png'
-    );
-
     header( 'Content-Type: image/png' );
-    echo $renderer->render( $url );
+    echo render_plain_qr( $url );
     exit;
+}
+
+function render_plain_qr( string $url ): string {
+    $renderer = sean_qr_renderer();
+    if ( ! $renderer->hasLogo() ) {
+        return $renderer->render( $url );
+    }
+
+    // Match Sean's branded version selection while keeping the full QR matrix intact.
+    $qr = new QRCode([
+        'versionMin'       => 5,
+        'eccLevel'         => EccLevel::H,
+        'scale'            => (int) SEAN_QR_SCALE,
+        'quietzoneSize'    => (int) SEAN_QR_MARGIN,
+        'outputInterface'  => QRGdImagePNG::class,
+        'outputBase64'     => false,
+        'imageTransparent' => false,
+    ]);
+
+    if ( AlphaNum::validateString( $url ) ) {
+        $qr->addAlphaNumSegment( $url );
+    } else {
+        $qr->addByteSegment( $url );
+    }
+
+    return $qr->render();
 }
