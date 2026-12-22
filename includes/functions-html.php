@@ -240,11 +240,9 @@ function yourls_delete_link_modal() {
  * The $param array is defined in /admin/index.php, check the yourls_html_tfooter() call
  *
  * @param array $params Array of all required parameters
- * @param \YOURLS\Views\AdminParams|null $view_params Available search and sort options
  * @return void
  */
-function yourls_html_tfooter( array $params = [], ?\YOURLS\Views\AdminParams $view_params = null ):void {
-    $view_params ??= new \YOURLS\Views\AdminParams();
+function yourls_html_tfooter( array $params = [] ):void {
     // Manually extract all parameters from the array. We prefer doing it this way, over using extract(),
     // to make things clearer and more explicit about what var is used.
     $search       = $params['search'];
@@ -272,14 +270,27 @@ function yourls_html_tfooter( array $params = [], ?\YOURLS\Views\AdminParams $vi
 
                         // First search control: text to search
                         $_input = '<input aria-label="' .yourls__( 'Search for' ). '" type="text" name="search" class="text" size="12" value="' . yourls_esc_attr( $search_text ) . '" />';
-                        $_options = $view_params->get_search_options();
+                        $_options = array(
+                            'all'     => yourls__( 'All fields' ),
+                            'keyword' => yourls__( 'Short URL' ),
+                            'url'     => yourls__( 'URL' ),
+                            'title'   => yourls__( 'Title' ),
+                            'ip'      => yourls__( 'IP' ),
+                        );
                         $_select = yourls_html_select( 'search_in', $_options, $search_in, false, yourls__( 'Search in' ) );
                         /* //translators: "Search for <input field with text to search> in <select dropdown with URL, title...>" */
                         yourls_se( 'Search for %1$s in %2$s', $_input , $_select );
                         echo "&ndash;\n";
 
                         // Second search control: order by
-                        $_options = $view_params->get_sort_options();
+                        $_options = array(
+                            'keyword'      => yourls__( 'Short URL' ),
+                            'url'          => yourls__( 'URL' ),
+                            'title'        => yourls__( 'Title' ),
+                            'timestamp'    => yourls__( 'Date' ),
+                            'ip'           => yourls__( 'IP' ),
+                            'clicks'       => yourls__( 'Clicks' ),
+                        );
                         $_select = yourls_html_select( 'sort_by', $_options, $sort_by, false,  yourls__( 'Sort by' ) );
                         $sort_order = isset( $sort_order ) ? $sort_order : 'desc' ;
                         $_options = array(
