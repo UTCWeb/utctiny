@@ -607,16 +607,16 @@
         },
         {
             "name": "phpseclib/phpseclib",
-            "version": "3.0.59",
+            "version": "3.0.60",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpseclib/phpseclib.git",
-                "reference": "527959f6f26591d532c07cf1c426585ef7279fa9"
+                "reference": "569e9eb99acf2dc7240bfbabdae237ea8e60d5b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/527959f6f26591d532c07cf1c426585ef7279fa9",
-                "reference": "527959f6f26591d532c07cf1c426585ef7279fa9",
+                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/569e9eb99acf2dc7240bfbabdae237ea8e60d5b5",
+                "reference": "569e9eb99acf2dc7240bfbabdae237ea8e60d5b5",
                 "shasum": ""
             },
             "require": {
@@ -625,6 +625,7 @@
                 "php": ">=5.6.1"
             },
             "require-dev": {
+                "brianium/paratest": "*",
                 "phpunit/phpunit": "*"
             },
             "suggest": {
@@ -697,7 +698,7 @@
             ],
             "support": {
                 "issues": "https://github.com/phpseclib/phpseclib/issues",
-                "source": "https://github.com/phpseclib/phpseclib/tree/3.0.59"
+                "source": "https://github.com/phpseclib/phpseclib/tree/3.0.60"
             },
             "funding": [
                 {
@@ -713,8 +714,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-20T07:39:42+00:00",
-            "published-time": "2026-11-20T07:45:20+00:00"
+            "time": "2026-12-21T05:12:34+00:00",
+            "published-time": "2026-12-21T05:20:24+00:00"
         },
         {
             "name": "platformsh/config-reader",
@@ -928,16 +929,16 @@
         },
         {
             "name": "rmccue/requests",
-            "version": "v2.0.21",
+            "version": "v2.0.22",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WordPress/Requests.git",
-                "reference": "81c4078c227a2edf154862d1486bb59281da1e03"
+                "reference": "03e47067494efc7316ea29f24f814b8d8a181a91"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WordPress/Requests/zipball/81c4078c227a2edf154862d1486bb59281da1e03",
-                "reference": "81c4078c227a2edf154862d1486bb59281da1e03",
+                "url": "https://api.github.com/repos/WordPress/Requests/zipball/03e47067494efc7316ea29f24f814b8d8a181a91",
+                "reference": "03e47067494efc7316ea29f24f814b8d8a181a91",
                 "shasum": ""
             },
             "require": {
@@ -1008,8 +1009,8 @@
                 "issues": "https://github.com/WordPress/Requests/issues",
                 "source": "https://github.com/WordPress/Requests"
             },
-            "time": "2026-10-20T19:26:33+00:00",
-            "published-time": "2026-10-20T19:30:04+00:00"
+            "time": "2026-12-20T20:15:24+00:00",
+            "published-time": "2026-12-20T20:21:49+00:00"
         },
         {
             "name": "robrichards/xmlseclibs",
@@ -1075,16 +1076,16 @@
         },
         {
             "name": "spatie/array-to-xml",
-            "version": "3.4.6",
+            "version": "3.4.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/array-to-xml.git",
-                "reference": "5970c36d04169e8dc7bd438274bdbd2668222d8a"
+                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/5970c36d04169e8dc7bd438274bdbd2668222d8a",
-                "reference": "5970c36d04169e8dc7bd438274bdbd2668222d8a",
+                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
+                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
                 "shasum": ""
             },
             "require": {
@@ -1127,7 +1128,7 @@
                 "xml"
             ],
             "support": {
-                "source": "https://github.com/spatie/array-to-xml/tree/3.4.6"
+                "source": "https://github.com/spatie/array-to-xml/tree/3.4.10"
             },
             "funding": [
                 {
@@ -1139,8 +1140,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-15T14:28:35+00:00",
-            "published-time": "2026-12-15T14:28:55+00:00"
+            "time": "2026-12-17T09:39:01+00:00",
+            "published-time": "2026-12-17T09:43:20+00:00"
         },
         {
             "name": "symfony/polyfill-intl-idn",
