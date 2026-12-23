@@ -1,0 +1,28 @@
+.index table.tblSorter td.actions .button_qrcode {
+    margin-right: 5px;
+    background: url("data:image/gif;base64,R0lGODlhEAAQAIAAAAAAAP///yH5BAAAAAAALAAAAAAQABAAAAIvjI9pwIztAjjTzYWr1FrS923NAymYSV3borJW26KdaHnr6UUxd4fqL0qNbD2UqQAAOw==") center / 18px no-repeat;
+}
+
+:root:has(meta[name="sleeky_theme"][content="dark"]) {
+    --utc-qr-action-background: #007bff;
+    --utc-qr-action-hover-background: #0062cc;
+}
+
+:root:has(meta[name="sleeky_theme"]) .index table.tblSorter td.actions .button_qrcode {
+    background-color: var(--utc-qr-action-background, #112e51);
+    background-size: 23px;
+    border: none;
+    border-radius: 2px;
+    padding: 3px;
+}
+
+:root:has(meta[name="sleeky_theme"]) .index table.tblSorter td.actions .button_qrcode:hover {
+    background-color: var(--utc-qr-action-hover-background, #081627);
+}
+
+@media (max-width: 899px) {
+    :root:has(meta[name="sleeky_theme"]) .index table.tblSorter td.actions .button_qrcode {
+        background-size: 15px;
+        margin: 3px;
+    }
+}

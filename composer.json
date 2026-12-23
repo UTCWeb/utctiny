@@ -16,7 +16,7 @@
         "source": "https://github.com/UTCWeb/utctiny"
     },
     "require": {
-        "php": "^8.1",
+        "php": "^8.5",
         "ext-dom": "*",
         "ext-filter": "*",
         "ext-hash": "*",
@@ -27,19 +27,33 @@
         "rmccue/requests" : "^2.0",
         "pomo/pomo" : "^1.4",
         "geoip2/geoip2" : "^2.10",
-        "aura/sql": "^5.0 | ^6.0",
-        "jakeasmith/http_build_url": "^1.0",
+        "aura/sql": "^6.0.1",
+        "ozh/http_build_url": "^1.0",
         "symfony/polyfill-mbstring": "^1.15",
         "symfony/polyfill-intl-idn": "^1.17",
         "spatie/array-to-xml": "^3.4",
-        "yourls/seans-qrcode": "dev-develop as 1.x-dev",
+        "seandrickson/yourls-qrcode-plugin": "~1.6.0",
         "yourls/yourls-saml": "dev-develop as 1.x-dev",
         "platformsh/laravel-bridge": "^1.1"
     },
     "repositories": [
         {
-            "type": "path",
-            "url": "user/plugins/seans-qrcode"
+            "type": "package",
+            "package": {
+                "name": "seandrickson/yourls-qrcode-plugin",
+                "version": "1.6.0",
+                "dist": {
+                    "type": "zip",
+                    "url": "https://github.com/seandrickson/YOURLS-QRCode-Plugin/releases/download/v1.6/seans-qrcode-v1.6.zip",
+                    "reference": "e61f7e45538235397a5b4b64ff7961cd27ea996d",
+                    "shasum": "2dccb04285c36c32ecd56cecf3d46d57f44aca1f"
+                },
+                "require": {
+                    "php": "^8.2",
+                    "ext-gd": "*",
+                    "ext-mbstring": "*"
+                }
+            }
         },
         {
             "type": "path",
@@ -52,7 +66,7 @@
     "config": {
         "vendor-dir": "includes/vendor",
         "platform": {
-            "php": "8.1.0"
+            "php": "8.5.0"
         }
     },
     "autoload": {
@@ -72,12 +86,17 @@
         "ext-zlib": "For best performance"
     },
     "scripts": {
+        "install-seans-qr-logo": "@php scripts/install-seans-qr-logo.php",
         "install-plugin-deps": [
-            "bash -c \"find user/plugins -name \\\"composer.json\\\" -type f -exec dirname {} \\; | xargs -I{} bash -c 'echo \\\"Installing dependencies for {}\\\" && cd {} && composer install && cd - > /dev/null'\""
+            "bash -c \"find user/plugins -type d -name vendor -prune -o -name \\\"composer.json\\\" -type f -exec dirname {} \\; | xargs -I{} bash -c 'echo \\\"Installing dependencies for {}\\\" && cd {} && composer install && cd - > /dev/null'\""
         ],
         "post-install-cmd": [
+            "@install-seans-qr-logo",
             "@install-plugin-deps"
         ],
-        "post-update-cmd": "bash ./includes/vendor/build-script/yourls-build.sh ./includes/vendor"
+        "post-update-cmd": [
+            "@install-seans-qr-logo",
+            "bash -c 'if [ -f ./includes/vendor/build-script/yourls-build.sh ]; then bash ./includes/vendor/build-script/yourls-build.sh ./includes/vendor; fi'"
+        ]
     }
 }
